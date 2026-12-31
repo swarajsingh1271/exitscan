@@ -1,0 +1,169 @@
+{
+  "config": {
+    "assembly_chains": "contacting",
+    "cache_dir": ".exitscan_cache",
+    "chain_id": null,
+    "contacts": {
+      "cutoff": 4.5
+    },
+    "entry_id": "PLACEHOLDER",
+    "escape": {
+      "bulk_clearance": 6.0,
+      "clash_tolerance": 0.4,
+      "first_atom_distance": 1.45,
+      "linker_radius": 1.7,
+      "max_path_length": 40.0,
+      "padding_margin": 4.0,
+      "rise_per_atom": 1.25,
+      "spacing": 0.8
+    },
+    "ligand_code": null,
+    "lysines": {
+      "exposed_area": 20.0
+    },
+    "model_index": 0,
+    "noise": {
+      "scale": 0.0,
+      "seed": 0
+    },
+    "output_dir": "results",
+    "probe": {
+      "bonded_exclusion_depth": 2,
+      "clash_tolerance": 0.4,
+      "cone_directions": 64,
+      "cone_half_angle_deg": 30.0,
+      "cone_test_length": 3.0,
+      "environment_margin": 6.0,
+      "first_atom_distance": 1.45,
+      "max_length": 8.0,
+      "probe_radius": 1.7,
+      "step": 0.25
+    },
+    "sasa": {
+      "min_free_area": 0.15,
+      "n_points": 960,
+      "probe_radius": 1.4
+    },
+    "weights": {
+      "depth": 0.4,
+      "exposure": 0.4,
+      "openness": 0.2
+    }
+  },
+  "design": {
+    "noise_scale": 1.0,
+    "noise_trials": 20,
+    "permutation_draws": 20000,
+    "seed": 20261217,
+    "top_k": 3
+  },
+  "facts": {
+    "attempted": 3,
+    "joint_chance_of_passing": 0.186082276047674,
+    "ligand_level": {
+      "exposure_hits": 4.0,
+      "known_total": 6.0,
+      "method_hits": 5.0,
+      "method_p": 0.0034716232534069344
+    },
+    "n_test": 6,
+    "panel_row": {
+      "entries_exposure_hits": "8/12",
+      "entries_exposure_k": 8,
+      "entries_exposure_p": 0.002477920075487515,
+      "entries_method_hits": "11/12",
+      "entries_method_k": 11,
+      "entries_method_p": 5.766924458437793e-07,
+      "ligands_exposure_hits": "4/6",
+      "ligands_exposure_k": 4,
+      "ligands_exposure_p": 0.03851129894773159,
+      "ligands_method_hits": "5/6",
+      "ligands_method_k": 5,
+      "ligands_method_p": 0.0034716232534069344,
+      "min_escape_atoms_parity_bar": 5.60000015258789,
+      "min_escape_atoms_separation_bar": 6.359999999999999,
+      "n_copies": 13,
+      "n_test": 6,
+      "rediscovered": "3/3",
+      "rediscovered_n": 3,
+      "rediscovered_of": 3,
+      "test_meets_parity": 3,
+      "test_meets_separation": 6,
+      "test_viable_fraction_max": 0.3076923076923077,
+      "test_viable_fraction_min": 0.20512820512820512,
+      "viable_fraction_parity_bar": 0.2777777777777778,
+      "viable_fraction_separation_bar": 0.18434343434343436
+    },
+    "rediscovered": 3,
+    "robustness": {
+      "agree_with_default": 8,
+      "counts": {
+        "NOT SUPPORTED": 2,
+        "PARTIALLY SUPPORTED": 4,
+        "SUPPORTED": 8
+      },
+      "variants": 14
+    },
+    "test_parity": 3,
+    "test_separated": 6
+  },
+  "method_validated": true,
+  "panel": [
+    {
+      "attachment_status": "hypothesis",
+      "entries": [
+        "8HOG",
+        "8HOH",
+        "8HOI"
+      ],
+      "key": "sonrotoclax",
+      "role": "test"
+    },
+    {
+      "attachment_status": "unverified",
+      "entries": [
+        "6O0K"
+      ],
+      "key": "venetoclax",
+      "role": "reference"
+    },
+    {
+      "attachment_status": "published",
+      "entries": [
+        "4LVT",
+        "6QGH"
+      ],
+      "key": "navitoclax",
+      "role": "positive_control"
+    },
+    {
+      "attachment_status": "none",
+      "entries": [
+        "4MAN"
+      ],
+      "key": "venetoclax_analogue",
+      "role": "reference"
+    },
+    {
+      "attachment_status": "none",
+      "entries": [
+        "1STP"
+      ],
+      "key": "biotin",
+      "role": "negative_control"
+    }
+  ],
+  "reasons": [
+    "6/6 test copies clear the separation bar, 3/6 clear the parity bar",
+    "8 of 14 other parameter settings give the same verdict"
+  ],
+  "verdict": "SUPPORTED",
+  "versions": {
+    "biopython": "1.89",
+    "exitscan": "0.1.0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "python": "3.15.3",
+    "rdkit": "2026.09.3"
+  }
+}

@@ -1,0 +1,4 @@
+ligand,entry,chain,known_group,known_atoms,n_substitutable,best_rank_of_known,top_k_hits,known_atoms_viable,passed,p_chance
+navitoclax,4LVT,A,"morpholine (DT2216, as piperazine) and one methyl of the cyclohexene gem-dimethyl (753b)",C35 C36 C37 C38 C39 C40 C41 N50 O58,36,1.0,C36 C38,C35 C36 C38 C40 C41,True,0.43137254901960786
+navitoclax,4LVT,B,"morpholine (DT2216, as piperazine) and one methyl of the cyclohexene gem-dimethyl (753b)",C35 C36 C37 C38 C39 C40 C41 N50 O58,36,3.0,C36,C35 C36 C37 C38 C40 C41,True,0.43137254901960786
+navitoclax,6QGH,A,"morpholine (DT2216, as piperazine) and one methyl of the cyclohexene gem-dimethyl (753b)",C35 C36 C37 C38 C39 C40 C41 N50 O58,36,2.0,C40 C41,C35 C36 C37 C38 C40 C41,True,0.43137254901960786

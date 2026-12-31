@@ -1,0 +1,13 @@
+level,n_units,selection,known_selected,known_total,n_selected,odds_ratio,p_value
+copies,3,method: viable,17,18,32,85.0,3.121272200160271e-10
+copies,3,method: top-k,5,18,9,8.26923076923077,0.006188381163872902
+copies,3,exposure only: same count as viable,12,18,32,7.0,0.000405193492276092
+copies,3,exposure only: top-k,1,18,9,0.6029411764705882,0.8194372162894106
+entries,2,method: viable,11,12,20,62.333333333333336,5.766924458437793e-07
+entries,2,method: top-k,4,12,6,14.5,0.005917821699061031
+entries,2,exposure only: same count as viable,8,12,20,8.0,0.002477920075487515
+entries,2,exposure only: top-k,1,12,6,1.0,0.6795685489558081
+ligands,1,method: viable,5,6,10,25.0,0.0034716232534069344
+ligands,1,method: top-k,2,6,3,14.5,0.06582633053221289
+ligands,1,exposure only: same count as viable,4,6,10,8.0,0.03851129894773159
+ligands,1,exposure only: top-k,0,6,3,0.0,1.0

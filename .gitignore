@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+build/
+dist/
+
+# Tooling
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Downloaded PDB files are reproducible from the provenance block of a run, so
+# they do not belong in version control. Neither do ad-hoc run outputs, but the
+# tables of the controlled study are the evidence behind EXPERIMENT.md and are
+# small, so they are kept.
+.exitscan_cache/
+results/*
+!results/experiment/
+
+# macOS
+.DS_Store
