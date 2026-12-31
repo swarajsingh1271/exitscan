@@ -77,6 +77,16 @@ class TestPipelineConfig:
         with pytest.raises(ValueError, match="entry_id"):
             PipelineConfig(entry_id="   ")
 
+    def test_a_template_config_has_no_entry_until_one_is_set(self) -> None:
+        template = PipelineConfig()
+        assert template.entry_id is None
+        with pytest.raises(ValueError, match="no entry_id"):
+            template.require_entry_id()
+        assert template.with_overrides(entry_id=" 8hog ").require_entry_id() == "8HOG"
+
+    def test_a_template_records_the_missing_entry_as_null(self) -> None:
+        assert PipelineConfig().to_dict()["entry_id"] is None
+
     def test_unknown_assembly_option_is_rejected(self) -> None:
         with pytest.raises(ValueError, match="assembly_chains"):
             PipelineConfig(entry_id="8HOG", assembly_chains="everything")

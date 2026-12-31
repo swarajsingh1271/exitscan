@@ -298,6 +298,24 @@ class TestWriteStudy:
         assert json.loads(path.read_text())["facts"]["joint"] is None
 
 
+class TestReproducibility:
+    def test_two_complete_studies_write_byte_identical_files(
+        self, setup, tmp_path
+    ) -> None:
+        # Everything is included: the repeat trials, the permutation tests and the
+        # whole-panel sensitivity analysis. Nothing may depend on time, order or
+        # chance beyond the recorded seed.
+        members, config, design, client = setup
+        written = []
+        for name in ("first", "second"):
+            result = run_study(config, design, members=members, client=client)
+            written.append(write_study(result, tmp_path / name))
+        assert written[0].keys() == written[1].keys()
+        assert {"noise_trials", "sensitivity", "permutation", "report"} <= set(written[0])
+        for key in written[0]:
+            assert written[0][key].read_bytes() == written[1][key].read_bytes(), key
+
+
 class TestExperimentCommand:
     def test_the_command_is_wired_and_documents_its_defaults(self, capsys) -> None:
         with pytest.raises(SystemExit) as stop:

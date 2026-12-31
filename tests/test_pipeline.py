@@ -37,6 +37,18 @@ def result(toy: ToySystem, toy_config: PipelineConfig, offline_client: RcsbClien
     )
 
 
+class TestRunRequiresAnEntry:
+    def test_a_template_config_cannot_be_run(self, tmp_path: Path) -> None:
+        client = RcsbClient(tmp_path / "cache", offline=True)
+        with pytest.raises(ValueError, match="no entry_id"):
+            run(PipelineConfig(cache_dir=tmp_path / "cache"), client=client)
+
+    def test_a_template_config_cannot_list_components(self, tmp_path: Path) -> None:
+        client = RcsbClient(tmp_path / "cache", offline=True)
+        with pytest.raises(ValueError, match="no entry_id"):
+            list_components(PipelineConfig(cache_dir=tmp_path / "cache"), client=client)
+
+
 class TestRun:
     def test_it_produces_a_row_for_every_atom_and_a_ranking(self, result) -> None:
         assert len(result.atoms) == result.graph.n_heavy_atoms

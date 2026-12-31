@@ -142,6 +142,14 @@ from two van der Waals radii and the clash tolerance, and can be worked out on
 paper. Real entries are tested separately, marked `network`, as an end-to-end
 check with tolerances rather than as the basis of the suite.
 
+## Authorship
+
+The code in this repository was written with Claude's help under my direction.
+
+## License
+
+MIT. See `LICENSE`.
+
 ## Layout
 
 ```

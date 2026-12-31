@@ -300,7 +300,7 @@ def _run_experiment(args: argparse.Namespace) -> int:
     except ValueError as error:
         LOGGER.error("%s", error)
         return 2
-    config = PipelineConfig(entry_id="PLACEHOLDER", cache_dir=args.cache_dir)
+    config = PipelineConfig(cache_dir=args.cache_dir)
     client = RcsbClient(config.cache_dir, offline=args.offline)
     result = run_study(
         config,

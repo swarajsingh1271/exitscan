@@ -309,9 +309,13 @@ class PipelineConfig:
     Leaving ligand_code as None makes the pipeline pick the largest non-solvent
     component in the entry and say in its log which one it chose, which is the
     right default for a structure you have not looked at yet.
+
+    entry_id may be None only for a settings template, such as the one the
+    multi-structure study starts from and then fills in once per copy. Running
+    the pipeline on a config without one is an error (see `require_entry_id`).
     """
 
-    entry_id: str
+    entry_id: str | None = None
     ligand_code: str | None = None
     chain_id: str | None = None
     assembly_chains: str = "contacting"
@@ -329,7 +333,7 @@ class PipelineConfig:
     _ASSEMBLY_CHOICES = ("contacting", "selected", "all")
 
     def __post_init__(self) -> None:
-        if not self.entry_id.strip():
+        if self.entry_id is not None and not self.entry_id.strip():
             raise ValueError("entry_id must not be empty")
         if self.assembly_chains not in self._ASSEMBLY_CHOICES:
             raise ValueError(
@@ -340,13 +344,22 @@ class PipelineConfig:
             raise ValueError("model_index must not be negative")
         # Normalise identifiers once, here, so no other module has to remember
         # whether the PDB writes its codes in upper or lower case.
-        object.__setattr__(self, "entry_id", self.entry_id.strip().upper())
+        if self.entry_id is not None:
+            object.__setattr__(self, "entry_id", self.entry_id.strip().upper())
         if self.ligand_code is not None:
             object.__setattr__(self, "ligand_code", self.ligand_code.strip().upper())
         if self.chain_id is not None:
             object.__setattr__(self, "chain_id", self.chain_id.strip())
         object.__setattr__(self, "cache_dir", Path(self.cache_dir).expanduser())
         object.__setattr__(self, "output_dir", Path(self.output_dir).expanduser())
+
+    def require_entry_id(self) -> str:
+        """The entry to analyse, or an error if this config is only a template."""
+        if self.entry_id is None:
+            raise ValueError(
+                "this configuration has no entry_id; set one before running"
+            )
+        return self.entry_id
 
     def with_overrides(self, **changes: Any) -> PipelineConfig:
         """Return a copy with some fields replaced, validation included."""

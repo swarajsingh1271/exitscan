@@ -66,7 +66,7 @@ class RunResult:
 
     @property
     def entry_id(self) -> str:
-        return self.config.entry_id
+        return self.config.require_entry_id()
 
     def summary_lines(self) -> list[str]:
         """A short, factual account of the run, for a log or a terminal."""
@@ -118,11 +118,10 @@ def list_components(
     always "what is in it", and answering that should not require choosing a
     ligand or computing anything.
     """
+    entry_id = config.require_entry_id()
     rcsb = client or RcsbClient(config.cache_dir)
-    entry_file = rcsb.entry(config.entry_id)
-    model = load_model(
-        entry_file.path, config.entry_id, model_index=config.model_index
-    )
+    entry_file = rcsb.entry(entry_id)
+    model = load_model(entry_file.path, entry_id, model_index=config.model_index)
     return find_ligand_sites(model), entry_file
 
 
@@ -140,21 +139,22 @@ def run(
     can be reproduced from archived inputs.
     """
     started = time.perf_counter()
+    entry_id = config.require_entry_id()
     rcsb = client or RcsbClient(config.cache_dir)
 
     entry_file = (
-        rcsb.adopt(entry_path, filename=f"{config.entry_id}.cif")
+        rcsb.adopt(entry_path, filename=f"{entry_id}.cif")
         if entry_path is not None
-        else rcsb.entry(config.entry_id)
+        else rcsb.entry(entry_id)
     )
     model = load_model(
-        entry_file.path, config.entry_id, model_index=config.model_index
+        entry_file.path, entry_id, model_index=config.model_index
     )
 
     sites = find_ligand_sites(model)
     LOGGER.info(
         "%s contains %d non-solvent component copy/copies: %s",
-        config.entry_id,
+        entry_id,
         len(sites),
         ", ".join(f"{site.label} [{site.n_heavy_atoms} heavy atoms]" for site in sites)
         or "none",
